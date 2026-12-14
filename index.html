@@ -15,7 +15,10 @@
 
         <section class="bg-white p-6 rounded-lg border shadow-sm">
             <h2 class="text-xl font-semibold mb-4">Enter Job Details</h2>
-            <form onsubmit="handleFormSubmit(event)" class="space-y-6">
+            <form id="job-form"
+                onsubmit="handleFormSubmit(event)"
+                novalidate
+                class="space-y-6">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <fieldset class="border rounded-md p-4 space-y-4 bg-slate-50/50">
                         <legend class="font-bold text-blue-600 px-2">Job Offer #1</legend>
@@ -33,11 +36,11 @@
                         </div>
                         <div>
                             <label for="job1-bonus" class="block text-sm font-medium mb-1">Annual Bonus ($)</label>
-                            <input id="job1-bonus" type="number" min="0" step="0.01" value="0" required class="w-full border rounded p-2">
+                            <input id="job1-bonus" type="number" min="0" step="0.01" value="0" class="w-full border rounded p-2">
                         </div>
                         <div>
                             <label for="job1-stock" class="block text-sm font-medium mb-1">Annual Stock Value ($)</label>
-                            <input id="job1-stock" type="number" min="0" step="0.01" value="0" required class="w-full border rounded p-2">
+                            <input id="job1-stock" type="number" min="0" step="0.01" value="0" class="w-full border rounded p-2">
                         </div>
                         <div>
                             <label for="job1-worktype" class="block text-sm font-medium mb-1">Work Setup</label>
@@ -85,11 +88,11 @@
                         </div>
                         <div>
                             <label for="job2-bonus" class="block text-sm font-medium mb-1">Annual Bonus ($)</label>
-                            <input id="job2-bonus" type="number" min="0" step="0.01" value="0" required class="w-full border rounded p-2">
+                            <input id="job2-bonus" type="number" min="0" step="0.01" value="0" class="w-full border rounded p-2">
                         </div>
                         <div>
                             <label for="job2-stock" class="block text-sm font-medium mb-1">Annual Stock Value ($)</label>
-                            <input id="job2-stock" type="number" min="0" step="0.01" value="0" required class="w-full border rounded p-2">
+                            <input id="job2-stock" type="number" min="0" step="0.01" value="0" class="w-full border rounded p-2">
                         </div>
                         <div>
                             <label for="job2-worktype" class="block text-sm font-medium mb-1">Work Setup</label>
@@ -127,6 +130,21 @@
                     State rates are rough editable assumptions, not exact state tax calculations.
                     Local taxes, credits, benefits, retirement deductions, and special stock rules are excluded.
                 </p>
+                <!-- Display validation errors for both job offers -->
+                <div id="validation-errors"
+                    role="alert"
+                    class="hidden bg-red-50 border border-red-300
+                            text-red-800 rounded-md p-4">
+
+                    <h3 class="font-semibold mb-2">
+                        Please correct the following errors:
+                    </h3>
+
+                    <ul id="validation-error-list"
+                        class="list-disc pl-5 space-y-1">
+                    </ul>
+
+                </div>
                 <div class="text-right">
                     <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded">
                         Generate Comparison
@@ -176,6 +194,7 @@
     </main>
 
     <script src="calculations.js"></script>
+    <script src="validation.js"></script>
     <script>
         // sample effective state tax rates for demonstrating comparisons
         // these are assumptions, not state statutory tax rates
@@ -194,8 +213,8 @@
         function readJob(jobNumber) {
             const value = (field) => document.getElementById(`job${jobNumber}-${field}`).value;
             return {
-                title: value('title'),
-                company: value('company'),
+                title: value('title').trim(),
+                company: value('company').trim(),
                 salary: Number(value('salary')),
                 bonus: Number(value('bonus')),
                 stock: Number(value('stock')),
@@ -227,6 +246,11 @@
         // read both job offers and calculate the results
         function handleFormSubmit(event) {
             event.preventDefault();
+
+            // Stop if either job contains invalid information.
+            if (!validateOffers()) {
+                return;
+            }
 
             const job1 = readJob(1);
             const job2 = readJob(2);
