@@ -13,11 +13,11 @@
             <p class="text-slate-600 mt-1">Compare two offers side by side</p>
         </header>
 
-        <section class="bg-white p-6 rounded-lg border shadow-sm">
+        <section class="bg-white p-4 sm:p-6 rounded-lg border shadow-sm">
             <h2 class="text-xl font-semibold mb-4">Enter Job Details</h2>
             <form id="offer-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <fieldset class="border rounded-md p-4 space-y-4 bg-slate-50/50">
+                    <fieldset class="min-w-0 border rounded-md p-3 sm:p-4 space-y-4 bg-slate-50/50">
                         <legend class="font-bold text-blue-600 px-2">Job Offer #1</legend>
                         <div>
                             <label for="job1-title" class="block text-sm font-medium mb-1">Job Title</label>
@@ -69,7 +69,7 @@
                         </div>
                     </fieldset>
 
-                    <fieldset class="border rounded-md p-4 space-y-4 bg-slate-50/50">
+                    <fieldset class="min-w-0 border rounded-md p-3 sm:p-4 space-y-4 bg-slate-50/50">
                         <legend class="font-bold text-emerald-600 px-2">Job Offer #2</legend>
                         <div>
                             <label for="job2-title" class="block text-sm font-medium mb-1">Job Title</label>
@@ -128,7 +128,7 @@
                     Local taxes, credits, benefits, retirement deductions, and special stock rules are excluded.
                 </p>
                 <div class="text-right">
-                    <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded">
+                    <button type="submit" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded">
                         Generate Comparison
                     </button>
                 </div>
@@ -139,18 +139,27 @@
                         <button type="button" id="load-comparison" class="border rounded px-4 py-2">Load</button>
                         <button type="button" id="delete-comparison" class="border rounded px-4 py-2">Delete</button>
                     </div>
+                    <p class="mt-2 text-sm text-slate-600">
+                        This browser stores one comparison on this device. Saving again replaces it.
+                        Use Delete to remove it. Clearing your browser's site data can also remove it.
+                    </p>
                     <p id="saved-comparison-status" role="status" class="mt-2 text-sm text-slate-700"></p>
                 </div>
             </form>
         </section>
 
-        <section id="comparison-section" class="hidden bg-white p-6 rounded-lg border shadow-sm space-y-4">
-            <div class="flex justify-between items-center border-b pb-3">
+        <section id="comparison-section" class="hidden bg-white p-4 sm:p-6 rounded-lg border shadow-sm space-y-4">
+            <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-3">
                 <h2 class="text-xl font-semibold">Side-by-Side Comparison</h2>
-                <button type="button" onclick="resetComparison()" class="text-sm text-slate-500 underline">Edit / Clear</button>
+                <div class="flex flex-wrap items-center gap-3">
+                    <button type="button" id="download-comparison" class="rounded border px-3 py-2 text-sm font-semibold">
+                        Download PDF
+                    </button>
+                    <button type="button" onclick="resetComparison()" class="text-sm text-slate-500 underline">Edit / Clear</button>
+                </div>
             </div>
-            <div class="overflow-x-auto">
-                <table class="w-full border-collapse text-left">
+            <div class="overflow-x-auto rounded focus-visible:outline focus-visible:outline-blue-600" tabindex="0" role="region" aria-label="Job offer comparison table">
+                <table id="comparison-table" class="w-full min-w-[30rem] table-fixed break-words border-collapse text-left">
                     <thead>
                         <tr class="bg-slate-100">
                             <th class="p-3 border w-1/3">Metric</th>
@@ -177,9 +186,11 @@
                 <p id="compensation-difference"></p>
                 <p id="pto-difference"></p>
             </div>
-            <p class="text-xs text-slate-600">
-                After-tax compensation is an illustration, not a paycheck or tax estimate for filing.
-                Stock may not be immediately cash. PTO value is informational and is not added to salary.
+            <p id="download-status" role="status" class="text-sm text-slate-700"></p>
+            <p id="financial-disclosure" class="text-xs text-slate-600">
+                <strong>Financial estimates.</strong> Pay, tax, and PTO calculations are for comparison only.
+                Actual amounts depend on your offer terms and tax situation. Stock may take time to become
+                available as cash. The PTO estimate is already included in salary.
             </p>
         </section>
     </main>
@@ -285,5 +296,8 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
     </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/jspdf-autotable@5.0.2/dist/jspdf.plugin.autotable.min.js"></script>
+    <script defer src="download-comparison.js"></script>
 </body>
 </html>
