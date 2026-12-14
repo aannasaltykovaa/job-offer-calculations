@@ -10,7 +10,7 @@ downloadButton.addEventListener('click', () => {
 
         pdf.setFontSize(16);
         pdf.text('Job Offer Comparison', 14, 18);
-        window.jspdfAutoTable.autoTable(pdf, {
+        window.autoTable(pdf, {
             startY: 24,
             head: [readRow(table.tHead.rows[0])],
             body: Array.from(table.tBodies[0].rows, readRow),
