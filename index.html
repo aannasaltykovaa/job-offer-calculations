@@ -15,7 +15,7 @@
 
         <section class="bg-white p-6 rounded-lg border shadow-sm">
             <h2 class="text-xl font-semibold mb-4">Enter Job Details</h2>
-            <form onsubmit="handleFormSubmit(event)" class="space-y-6">
+            <form id="offer-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <fieldset class="border rounded-md p-4 space-y-4 bg-slate-50/50">
                         <legend class="font-bold text-blue-600 px-2">Job Offer #1</legend>
@@ -132,6 +132,15 @@
                         Generate Comparison
                     </button>
                 </div>
+                <div class="border-t pt-4">
+                    <h3 class="font-semibold mb-2">Saved Comparison</h3>
+                    <div class="flex flex-wrap gap-2" aria-describedby="saved-comparison-status">
+                        <button type="button" id="save-comparison" class="border rounded px-4 py-2">Save</button>
+                        <button type="button" id="load-comparison" class="border rounded px-4 py-2">Load</button>
+                        <button type="button" id="delete-comparison" class="border rounded px-4 py-2">Delete</button>
+                    </div>
+                    <p id="saved-comparison-status" role="status" class="mt-2 text-sm text-slate-700"></p>
+                </div>
             </form>
         </section>
 
@@ -176,6 +185,7 @@
     </main>
 
     <script src="calculations.js"></script>
+    <script src="saved-comparison.js"></script>
     <script>
         // sample effective state tax rates for demonstrating comparisons
         // these are assumptions, not state statutory tax rates
