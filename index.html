@@ -151,10 +151,15 @@
         <section id="comparison-section" class="hidden bg-white p-4 sm:p-6 rounded-lg border shadow-sm space-y-4">
             <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-3">
                 <h2 class="text-xl font-semibold">Side-by-Side Comparison</h2>
-                <button type="button" onclick="resetComparison()" class="text-sm text-slate-500 underline">Edit / Clear</button>
+                <div class="flex flex-wrap items-center gap-3">
+                    <button type="button" id="download-comparison" class="rounded border px-3 py-2 text-sm font-semibold">
+                        Download PDF
+                    </button>
+                    <button type="button" onclick="resetComparison()" class="text-sm text-slate-500 underline">Edit / Clear</button>
+                </div>
             </div>
             <div class="overflow-x-auto rounded focus-visible:outline focus-visible:outline-blue-600" tabindex="0" role="region" aria-label="Job offer comparison table">
-                <table class="w-full min-w-[30rem] table-fixed break-words border-collapse text-left">
+                <table id="comparison-table" class="w-full min-w-[30rem] table-fixed break-words border-collapse text-left">
                     <thead>
                         <tr class="bg-slate-100">
                             <th class="p-3 border w-1/3">Metric</th>
@@ -181,7 +186,8 @@
                 <p id="compensation-difference"></p>
                 <p id="pto-difference"></p>
             </div>
-            <p class="text-xs text-slate-600">
+            <p id="download-status" role="status" class="text-sm text-slate-700"></p>
+            <p id="financial-disclosure" class="text-xs text-slate-600">
                 <strong>Financial estimates.</strong> Pay, tax, and PTO calculations are for comparison only.
                 Actual amounts depend on your offer terms and tax situation. Stock may take time to become
                 available as cash. The PTO estimate is already included in salary.
@@ -290,5 +296,8 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
     </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/jspdf-autotable@5.0.2/dist/jspdf.plugin.autotable.min.js"></script>
+    <script defer src="download-comparison.js"></script>
 </body>
 </html>
